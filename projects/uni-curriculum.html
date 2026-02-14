@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Curriculum & Course Management System</title>
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    .muted { color: var(--muted); }
+
+    .github-btn{
+      display:inline-block;
+      margin-top:18px;
+      padding:14px 22px;
+      border-radius:14px;
+      background:#1f3b53;
+      border:1px solid rgba(255,255,255,0.1);
+      text-decoration:none;
+      color:#ffffff;
+      font-weight:600;
+      font-size:15px;
+      transition:0.25s ease;
+    }
+    .github-btn:hover{
+      background:#2b5a7a;
+      transform:translateY(-2px);
+    }
+
+    .img-wrap{
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(255,255,255,0.04);
+    }
+    .img-wrap img{
+      width:100%;
+      display:block;
+      max-height:320px;
+      object-fit:contain;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <a class="back" href="../index.html#projects">← Projelere dön</a>
+
+    <div class="section-card">
+
+      <!-- ÜST -->
+      <div style="display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap;">
+
+        <!-- SOL -->
+        <div style="flex:1; min-width:280px;">
+          <h1 class="title" style="font-size:30px; margin:0 0 10px 0;">
+            University Curriculum & Course Management System
+          </h1>
+
+          <!-- GITHUB BUTONU -->
+          <a href="https://github.com/zeyneepki/University-Course-Curriculum-Management-System.git"
+             target="_blank"
+             class="github-btn">
+             GitHub Repository
+          </a>
+
+          <p class="desc" style="margin:20px 0 0 0;">
+            Üniversitelerdeki akademik süreçleri tek bir sistemde yönetmek için geliştirilmiş müfredat ve ders yönetim sistemidir.
+            Bölüm–program–ders–şube tanımları, dönem bazlı süreçler ve öğrenci kayıt/atama işlemleri masaüstü arayüz üzerinden yürütülür.
+            Veritabanı tarafında PK/FK ilişkileri ve bütünlük kısıtlarıyla veri tutarlılığı sağlanır; listeleme/raporlama işlemleri JOIN tabanlı sorgularla yapılır.
+          </p>
+
+          <div class="kv" style="margin-top:16px;">
+            <span class="badge">Java (JDK 17)</span>
+            <span class="badge">Java Swing</span>
+            <span class="badge">Microsoft SQL Server</span>
+            <span class="badge">JDBC</span>
+            <span class="badge">Maven</span>
+            <span class="badge">PK/FK • Constraints</span>
+            <span class="badge">JOIN Queries</span>
+          </div>
+        </div>
+
+        <!-- SAĞ: ERD -->
+        <div style="width:min(360px, 100%);">
+          <div class="mini-card">
+            <h3 style="margin:0 0 12px 0;">ER Diyagram</h3>
+
+            <div class="img-wrap">
+              <img
+                src="../assets/projects/uni-erd.png"
+                alt="University ERD"
+              />
+            </div>
+
+            <p class="muted" style="margin:10px 0 0 0; font-size:14px;">
+              Çok tablolu ilişkisel yapı, PK/FK bağlantıları ve akademik süreçleri kapsayan ERD.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ORTA KARTLAR -->
+      <div class="grid" style="margin-top:18px;">
+
+        <div class="mini-card col-6">
+          <h3 style="margin:0 0 10px 0;">Proje Kapsamı</h3>
+          <ul class="muted" style="margin:0; padding-left:18px; line-height:1.9;">
+            <li>Bölüm, program, ders, şube ve dönem gibi akademik varlıklar için CRUD ekranları</li>
+            <li>Öğrenci ders kaydı ve öğretim üyesi atama süreçleri</li>
+            <li>PK/FK ilişkileri, zorunlu alan kontrolleri ve iş kurallarıyla veri bütünlüğü</li>
+            <li>JOIN tabanlı listeleme ve raporlama sorguları</li>
+            <li>Arama/listeleme mantığı ile kayıtların izlenmesi ve yönetimi</li>
+          </ul>
+        </div>
+
+        <div class="mini-card col-6">
+          <h3 style="margin:0 0 10px 0;">Kullanılan Teknolojiler</h3>
+          <ul class="muted" style="margin:0; padding-left:18px; line-height:1.9;">
+            <li>Java Swing ile masaüstü arayüz</li>
+            <li>JDBC ile SQL Server bağlantısı</li>
+            <li>İlişkisel veritabanı tasarımı (PK/FK, constraints)</li>
+            <li>Maven tabanlı proje yapısı</li>
+            <li>Çok tablolu sorgular (JOIN)</li>
+          </ul>
+        </div>
+
+        <div class="mini-card col-12">
+          <h3 style="margin:0 0 10px 0;">Modüler Ekran Yapısı</h3>
+          <p class="muted" style="margin:0; line-height:1.9;">
+            Uygulama, giriş ekranı ve ana menü üzerinden modüllere ayrılmıştır.
+            Akademik yapı yönetimi (bölüm/program, ders/kategori, akademik yıl/dönem, müfredat, seçmeli havuzları),
+            operasyonel süreçler (öğrenci kayıt, ders açma/şube, öğretim üyesi atama, çizelgeleme) ayrı ekranlar üzerinden yönetilir.
+          </p>
+        </div>
+
+        <div class="mini-card col-12">
+          <h3 style="margin:0 0 10px 0;">Veritabanı ve Bütünlük</h3>
+          <p class="muted" style="margin:0; line-height:1.9;">
+            Tasarım normalizasyon kurallarına uygun şekilde çok tablolu ilerler; ilişkiler PK/FK ile kurulur ve kısıtlarla korunur.
+            Böylece hatalı/eksik veri girişleri azaltılır, silme/güncelleme işlemlerinde referans bütünlüğü korunur.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- GÖRSELLER -->
+      <h2 class="title" style="margin-top:22px;">Uygulama Görseli</h2>
+
+      <div class="grid" style="margin-top:14px;">
+        <div class="mini-card col-12">
+          <div class="img-wrap">
+            <img src="../assets/projects/uni-ui.png" alt="Java Swing UI" />
+          </div>
+          <p class="muted" style="margin:10px 0 0 0; font-size:14px;">
+            Java Swing arayüz örneği (yönetim ekranları, listeleme ve CRUD akışları).
+          </p>
+        </div>
+      </div>
+
+      <p class="footer-note" style="margin-top:18px;">
+      </p>
+
+    </div>
+  </div>
+</body>
+</html>

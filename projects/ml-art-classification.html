@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Görüntü Sınıflandırma: CNN vs Random Forest</title>
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    .muted { color: var(--muted); }
+
+    .github-btn{
+      display:inline-block;
+      margin-top:18px;
+      padding:14px 22px;
+      border-radius:14px;
+      background:#1f3b53;
+      border:1px solid rgba(255,255,255,0.1);
+      text-decoration:none;
+      color:#ffffff;
+      font-weight:600;
+      font-size:15px;
+      transition:0.25s ease;
+    }
+    .github-btn:hover{
+      background:#2b5a7a;
+      transform:translateY(-2px);
+    }
+
+    .img-wrap{
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(255,255,255,0.04);
+    }
+    .img-wrap img{
+      width:100%;
+      display:block;
+      max-height:320px;
+      object-fit:contain;
+    }
+
+    .img-title{
+      margin:0 0 10px 0;
+      font-size:16px;
+      font-weight:700;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <a class="back" href="../index.html#projects">← Projelere dön</a>
+
+    <div class="section-card">
+
+      <!-- ÜST -->
+      <div style="display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap;">
+
+        <!-- SOL -->
+        <div style="flex:1; min-width:280px;">
+          <h1 class="title" style="font-size:30px; margin:0 0 10px 0;">
+            Görüntü Sınıflandırma: CNN vs Random Forest
+          </h1>
+
+          <!-- GITHUB BUTONU -->
+          <a href="https://github.com/zeyneepki/ArtStyleClassificationProject.git"
+             target="_blank"
+             class="github-btn">
+             GitHub Repository
+          </a>
+
+          <p class="desc" style="margin:20px 0 0 0;">
+            Bu projede farklı sanat akımlarına ait tablo görüntülerini sınıflandırmak için iki yaklaşımı kıyasladım:
+            <b>Random Forest</b> (özellik tabanlı klasik ML) ve <b>CNN</b> (görüntüden özellik öğrenen DL).
+            Aynı veri kümesi üzerinde; eğitim süreci, doğruluk değerleri ve sınıf bazlı karışmalar
+            <b>confusion matrix</b> üzerinden analiz edilerek raporlandı.
+          </p>
+
+          <div class="kv" style="margin-top:16px;">
+            <span class="badge">Python</span>
+            <span class="badge">ML/DL</span>
+            <span class="badge">Scikit-Learn</span>
+            <span class="badge">TensorFlow / Keras</span>
+            <span class="badge">NumPy • Pandas</span>
+            <span class="badge">Matplotlib</span>
+            <span class="badge">Jupyter Notebook</span>
+            <span class="badge">CNN</span>
+            <span class="badge">Random Forest</span>
+            <span class="badge">Confusion Matrix</span>
+          </div>
+
+          <p class="muted" style="margin:12px 0 0 0; line-height:1.8;">
+            <b>Sınıflar:</b> Cubism • Expressionism • Realism • Surrealism
+          </p>
+        </div>
+
+        <!-- SAĞ: CNN Accuracy Grafiği -->
+        <div style="width:min(360px, 100%);">
+          <div class="mini-card">
+            <h3 style="margin:0 0 12px 0;">CNN Eğitim Grafiği</h3>
+
+            <div class="img-wrap">
+              <img
+                src="../assets/projects/art-cnn-acc.png"
+                alt="Training vs Validation Accuracy (CNN)"
+              />
+            </div>
+
+            <p class="muted" style="margin:10px 0 0 0; font-size:14px;">
+              CNN modelinin epoch boyunca eğitim (train) ve doğrulama (validation) accuracy değişimi.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ORTA KARTLAR -->
+      <div class="grid" style="margin-top:18px;">
+
+        <div class="mini-card col-6">
+          <h3 style="margin:0 0 10px 0;">Ne Yaptım?</h3>
+          <ul class="muted" style="margin:0; padding-left:18px; line-height:1.9;">
+            <li>Tablo görüntülerini sınıflara göre düzenleyip eğitim/validasyon/test akışını kurdum</li>
+            <li>Görüntüler için ön işleme ve normalizasyon adımlarını uyguladım</li>
+            <li><b>Random Forest</b> için özellik çıkarımı + model eğitimi yaptım</li>
+            <li><b>CNN</b mimarisi kurup epoch bazında eğitim sürecini yönettim</li>
+            <li>Confusion matrix ile sınıf bazlı analizi yapıp sonuçları raporladım</li>
+          </ul>
+        </div>
+
+        <div class="mini-card col-6">
+          <h3 style="margin:0 0 10px 0;">Yaklaşım</h3>
+          <ul class="muted" style="margin:0; padding-left:18px; line-height:1.9;">
+            <li><b>Random Forest:</b> renk histogramı / doku benzeri handcrafted özellikler</li>
+            <li><b>CNN:</b> conv + pooling + dense katmanlarıyla piksel seviyesinde öğrenme</li>
+            <li>Eğitim/validasyon izleme + test değerlendirmesi</li>
+          </ul>
+        </div>
+
+        <div class="mini-card col-12">
+          <h3 style="margin:0 0 10px 0;">Değerlendirme</h3>
+          <p class="muted" style="margin:0; line-height:1.9;">
+            Modellerin performansı eğitim, doğrulama ve test accuracy değerleriyle izlenmiş; sınıf bazlı davranışlar confusion matrix üzerinden analiz edilmiştir. Sanat akımları arasındaki görsel benzerlikler (renk paleti, kompozisyon, stil geçişleri) sınıflandırmayı zorlaştırabildiğinden sonuçlar doğal olarak sınırlı kalabilmektedir. Ayrıca veri sayısının ve sınıf dağılımının model genellemesi üzerindeki etkisi göz önünde bulundurulmuştur. Random Forest modelinde eğitim doğruluğunun yüksek olması, görüntü verisinde overfitting riskine işaret edebileceğinden değerlendirme esas olarak doğrulama/test sonuçları ve sınıf bazlı analizler üzerinden yapılmıştır.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- EN ALT: Confusion Matrix + Karşılaştırma -->
+      <h2 class="title" style="margin-top:22px;">Confusion Matrix ve Karşılaştırma</h2>
+
+      <div class="grid" style="margin-top:14px;">
+
+        <div class="mini-card col-6">
+          <p class="img-title">CNN Confusion Matrix</p>
+          <div class="img-wrap">
+            <img src="../assets/projects/art-cnn-cm.png" alt="Confusion Matrix - CNN" />
+          </div>
+          <p class="muted" style="margin:10px 0 0 0; font-size:14px;">
+            CNN’de doğru tahminler diyagonal üzerinde daha yoğun; karışmalar çoğunlukla görsel olarak yakın sınıflarda.
+          </p>
+        </div>
+
+        <div class="mini-card col-6">
+          <p class="img-title">Random Forest Confusion Matrix</p>
+          <div class="img-wrap">
+            <img src="../assets/projects/art-rf-cm.png" alt="Confusion Matrix - Random Forest" />
+          </div>
+          <p class="muted" style="margin:10px 0 0 0; font-size:14px;">
+            Random Forest tarafında bazı sınıf çiftlerinde karışmalar daha belirgin görülebiliyor.
+          </p>
+        </div>
+
+        <div class="mini-card col-12">
+          <p class="img-title">Karşılaştırma Tablosu</p>
+          <div class="img-wrap">
+            <img src="../assets/projects/art-compare-table.png" alt="Model Comparison Table" />
+          </div>
+          <p class="muted" style="margin:10px 0 0 0; font-size:14px;">
+            Train/Validation/Test accuracy değerleriyle iki yaklaşımın genel performans özeti.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="footer-note" style="margin-top:18px;">
+      </p>
+
+    </div>
+  </div>
+</body>
+</html>

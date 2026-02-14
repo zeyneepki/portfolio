@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcX — Multi-Instance Process Manager</title>
+  <link rel="stylesheet" href="../style.css" />
+
+  <style>
+    .code {
+      font-family: monospace;
+      color: #9fb3c8;
+      font-size: 14px;
+    }
+
+    .github-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 26px;
+      background: linear-gradient(135deg, #1e3a5f, #1b2f4a);
+      border: 1px solid #2f4f6f;
+      border-radius: 16px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .github-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 140, 255, 0.2);
+      border-color: #3a6fa0;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <a class="back" href="../index.html#projects">← Projelere dön</a>
+
+  <div class="section-card">
+
+    <!-- ÜST BÖLÜM -->
+    <div style="display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;">
+
+      <div style="flex: 1; min-width: 280px;">
+        <h1 class="title" style="font-size:28px; margin-bottom:8px;">
+          ProcX — Multi-Instance Process Manager (Linux / C)
+        </h1>
+
+        <p class="desc" style="margin-top:0;">
+          ProcX, Linux üzerinde geliştirdiğim komut satırı tabanlı bir process yönetim uygulamasıdır.
+          Aynı anda birden fazla terminalde çalıştırıldığında tüm instance’lar ortak bir process tablosunu paylaşır.
+          Bir instance’ta yapılan başlatma veya sonlandırma işlemleri diğer instance’lara IPC üzerinden anlık bildirilir.
+        </p>
+
+        <div class="kv">
+          <span class="badge">C (Linux)</span>
+          <span class="badge">pthread</span>
+          <span class="badge">POSIX Shared Memory</span>
+          <span class="badge">Named Semaphore</span>
+          <span class="badge">System V Message Queue</span>
+        </div>
+
+        <!-- GITHUB BUTTON -->
+        <a href="https://github.com/zeyneepki/procx-multi-instance-process-manager.git"
+           target="_blank"
+           class="github-btn">
+           GitHub Repository
+        </a>
+
+      </div>
+
+      <div style="width:min(360px, 100%);">
+        <div class="mini-card">
+          <h3>Özet</h3>
+          <p style="color:var(--muted);">
+            Process tablosu shared memory üzerinde tutulur.
+            Senkronizasyon semaphore ile sağlanır.
+            Instance’lar arası olay aktarımı message queue ile gerçekleştirilir.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PROBLEM / ÇÖZÜM -->
+    <div class="grid" style="margin-top:18px;">
+
+      <div class="mini-card col-6">
+        <h3>Problem</h3>
+        <p>
+          Birden fazla terminalden çalışan instance’lar arasında ortak bir süreç tablosu paylaşmak
+          ve süreç aksiyonlarını tüm instance’larda tutarlı şekilde göstermek.
+        </p>
+      </div>
+
+      <div class="mini-card col-6">
+        <h3>Çözüm</h3>
+        <p>
+          Process tablosunu shared memory’de tutup eşzamanlı erişimi semaphore ile kontrol etmek
+          ve olayları message queue üzerinden yayınlamak.
+        </p>
+      </div>
+
+      <div class="mini-card col-12">
+        <h3>Proje Kapsamı</h3>
+        <ul style="margin:10px 0 0 18px; color: var(--muted);">
+          <li>Paylaşılan process tablosu tasarımı (PID, komut, mod, owner, süre)</li>
+          <li>Yeni süreç başlatma: <span class="code">fork</span> + <span class="code">execvp</span></li>
+          <li>Attached / detached mod: <span class="code">setsid()</span> ve çıktı yönlendirme</li>
+          <li>Start / terminate olaylarının IPC ile yayınlanması</li>
+          <li>Monitor thread ile süreç yaşam döngüsü kontrolü</li>
+          <li>Son instance kapanınca IPC kaynaklarının güvenli temizlenmesi</li>
+        </ul>
+      </div>
+
+      <div class="mini-card col-12">
+        <h3>Teknik Mimari</h3>
+        <ul style="margin:10px 0 0 18px; color: var(--muted);">
+          <li>Shared memory: process tablosu ve instance bilgileri tutulur</li>
+          <li>Semaphore: yarış durumlarını engeller</li>
+          <li>Message queue: instance’lar arası olay yayını sağlar</li>
+          <li>Thread yapısı: monitor ve IPC listener</li>
+        </ul>
+      </div>
+
+      <div class="mini-card col-12">
+        <h3>Bu Projede Kazandıklarım</h3>
+        <ul style="margin:10px 0 0 18px; color: var(--muted);">
+          <li>POSIX shared memory ve semaphore ile güvenli veri paylaşımı</li>
+          <li>IPC mekanizmaları ile instance senkronizasyonu</li>
+          <li><span class="code">pthread</span> ile arka plan thread tasarımı</li>
+          <li>Process yaşam döngüsü ve kaynak yönetimi</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- EKRAN GÖRÜNTÜLERİ -->
+    <h2 class="title" style="margin-top:22px;">Ekran Görüntüleri</h2>
+
+    <div class="grid">
+
+      <div class="mini-card col-6">
+        <h3>ProcX Terminal Interface</h3>
+        <div style="border:1px solid var(--line); border-radius:14px; overflow:hidden;">
+          <img src="../assets/projects/procx-1.png"
+               alt="ProcX screenshot 1"
+               style="width:100%; display:block;">
+        </div>
+        <p style="margin-top:10px; color:var(--muted); font-size:14px;">
+          <span class="code">fork</span> + <span class="code">execvp</span> ile süreç başlatma ve tabloya kayıt.
+        </p>
+      </div>
+
+      <div class="mini-card col-6">
+        <h3>Multi-Instance Synchronization</h3>
+        <div style="border:1px solid var(--line); border-radius:14px; overflow:hidden;">
+          <img src="../assets/projects/procx-2.png"
+               alt="ProcX screenshot 2"
+               style="width:100%; display:block;">
+        </div>
+        <p style="margin-top:10px; color:var(--muted); font-size:14px;">
+          Message queue ile instance’lar arası olay yayını ve senkron güncelleme.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

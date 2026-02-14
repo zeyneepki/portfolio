@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sultan Zeynep Gülyer | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="hero-card">
+        <h1 class="name">Sultan Zeynep Gülyer</h1>
+        <p class="role">Bilgisayar Mühendisliği 3. Sınıf Öğrencisi • FSMVÜ</p>
+
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Java • C/C++</span>
+          <span class="badge">ML/DL (CNN/MLP)</span>
+          <span class="badge">Embedded (STM32)</span>
+          <span class="badge">System Programming (Linux/pthread/IPC)</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="#projects">Projeler</a>
+          <a class="btn" href="#contact">İletişim</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-card">
+        <h2 class="title">Hakkımda</h2>
+        <p class="desc">
+          Fatih Sultan Mehmet Vakıf Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim.
+          Çalışmalarım ağırlıklı olarak algoritma geliştirme, sistem programlama ve gömülü sistem uygulamalarına odaklanıyor.
+          Python, Java ve C/C++ ile geliştirdiğim projelerde; problem çözme, modüler tasarım ve hata ayıklama süreçlerini uçtan uca yürütüyorum.
+          Linux ortamında süreç/iş parçacığı (thread) yönetimi ve IPC (shared memory, semaphore, message queue) gibi konularda uygulamalı deneyim sahibiyim.
+          STM32 tabanlı projelerde ise GPIO, LCD ve buzzer gibi çevre birimlerini STM32 HAL ile entegre ederek gömülü sistem geliştirme pratiği edindim.
+          Yapay zekâ tarafında, görüntü sınıflandırma gibi problemler üzerinde çalışarak makine öğrenmesi ve derin öğrenme yöntemlerini
+          model eğitimi, değerlendirme (validation/test) ve sınıf bazlı analiz (confusion matrix) yaklaşımlarıyla ele alıyorum.
+          IEEE öğrenci kulübünde yönetim kurulu üyesi olarak görev alarak etkinlik organizasyonu, ekip koordinasyonu ve iletişim süreçlerinde sorumluluk üstlendim.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-card">
+        <h2 class="title">Skills</h2>
+
+        <div class="grid">
+          <div class="mini-card col-6">
+            <h3>Programlama</h3>
+            <p>Python, Java, C/C++ • OOP • temel Git</p>
+          </div>
+
+          <div class="mini-card col-6">
+            <h3>Uygulama & Veritabanı</h3>
+            <p>Java Swing • JDBC • SQL Server • MySQL • SQL</p>
+          </div>
+
+          <div class="mini-card col-6">
+            <h3>Gömülü Sistem</h3>
+            <p>STM32F4 • STM32CubeIDE • STM32 HAL • GPIO/LCD/Buzzer entegrasyonu</p>
+          </div>
+
+          <div class="mini-card col-6">
+            <h3>Sistem Programlama (Linux)</h3>
+            <p>process/thread (pthread) • IPC (shared memory, semaphore, message queue) • debugging</p>
+          </div>
+
+          <div class="mini-card col-6">
+            <h3>Makine Öğrenmesi / DL</h3>
+            <p>Sınıflandırma • CNN/MLP denemeleri • model karşılaştırma • confusion matrix</p>
+          </div>
+
+          <div class="mini-card col-6">
+            <h3>Dil</h3>
+            <p>İngilizce: B1–B2</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-card">
+        <h2 class="title">Projeler</h2>
+        <p class="desc">Projeye tıklayınca tam sayfa detay açılır.</p>
+
+        <div class="grid">
+
+          <a class="project col-6" href="projects/toggletranslate.html">
+            <div class="project-top">
+              <h3>ToggleTranslate — Hızlı Ekran Çeviri & OCR</h3>
+              <span class="tag">Python • OCR</span>
+            </div>
+            <p class="footer-note">Kısayol ile alan seç → OCR → hedef dile çeviri → popup.</p>
+          </a>
+
+          <a class="project col-6" href="projects/simon-says.html">
+            <div class="project-top">
+              <h3>Simon Says Hafıza Oyunu (STM32)</h3>
+              <span class="tag">STM32 • Embedded</span>
+            </div>
+            <p class="footer-note">LED/button sırası, LCD ekran, buzzer, flash’a skor kaydı.</p>
+          </a>
+
+          <a class="project col-6" href="projects/procx.html">
+            <div class="project-top">
+              <h3>ProcX — Multi-Instance Process Manager (Linux/C)</h3>
+              <span class="tag">C • pthread • IPC</span>
+            </div>
+            <p class="footer-note">Shared memory + semaphore + message queue ile çoklu instance yönetimi.</p>
+          </a>
+
+          <a class="project col-6" href="projects/uni-curriculum.html">
+            <div class="project-top">
+              <h3>University Curriculum & Course Management System</h3>
+              <span class="tag">Java Swing • SQL</span>
+            </div>
+            <p class="footer-note">CRUD ekranları, PK/FK kuralları, JOIN sorguları.</p>
+          </a>
+
+          <a class="project col-6" href="projects/ml-art-classification.html">
+            <div class="project-top">
+              <h3>Görüntü Sınıflandırma: CNN vs Random Forest</h3>
+              <span class="tag">ML/DL • Python</span>
+            </div>
+            <p class="footer-note">Model karşılaştırması + confusion matrix + raporlama.</p>
+          </a>
+
+          <a class="project col-6" href="projects/tubitak-2209a.html">
+            <div class="project-top">
+              <h3>TÜBİTAK 2209-A — Elektronik Bileşen Tanıma (Proje Önerisi)</h3>
+              <span class="tag">YOLOv8 • Raspberry Pi</span>
+            </div>
+            <p class="footer-note">Gerçek zamanlı tespit/sınıflandırma, gömülü platform hedefi.</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-card">
+        <h2 class="title">Deneyimler</h2>
+
+        <div class="grid">
+          <div class="mini-card col-12">
+            <h3>Yönetim Kurulu Üyesi — IEEE FSMVÜ Student Branch</h3>
+            <p>Ekim 2024 – Ekim 2025 • İstanbul</p>
+            <ul style="margin:10px 0 0 18px; color: var(--muted); line-height:1.9;">
+              <li>Teknik etkinliklerin planlanması ve operasyonel süreçlerin yürütülmesi (takvim, görev dağılımı, koordinasyon)</li>
+              <li>Üye iletişimi, duyuru süreçleri ve katılımcı yönetimi (kayıt/geri bildirim takibi)</li>
+              <li>Ekip içi koordinasyon: görev takibi, toplantı düzeni ve etkinlik öncesi/sonrası süreç yönetimi</li>
+              <li>Etkinlik içerikleri için temel materyal/akış hazırlığı ve organizasyon içi iletişim desteği</li>
+            </ul>
+          </div>
+
+          <div class="mini-card col-12">
+            <h3>Yazılım Stajyeri — İstanify Teknoloji A.Ş.</h3>
+            <p>30 iş günü • 2025 Yaz Dönemi • İstanbul</p>
+            <ul style="margin:10px 0 0 18px; color: var(--muted); line-height:1.9;">
+              <li>OCR tabanlı masaüstü uygulamasında geliştirme: ekran görüntüsü alma, metin tanıma ve sonuç gösterimi akışları</li>
+              <li>Python ile geliştirme ve hata ayıklama (loglama, edge-case kontrolü, kullanıcı akışı iyileştirmeleri)</li>
+              <li>Basit arayüz bileşenleri ve kullanıcı etkileşimi için temel UI düzenlemeleri</li>
+              <li>Test senaryolarıyla çıktıların doğrulanması ve küçük iyileştirmelerin iteratif uygulanması</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="footer-note"></p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-card">
+        <h2 class="title">İletişim</h2>
+        <p class="desc">
+          <strong>Email:</strong> zeynepgulyer00@gmail.com <br/>
+          <strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/sultan-zeynep-g%C3%BClyer-27215a2b8/" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/sultan-zeynep-g%C3%BClyer-27215a2b8
+          </a>
+          <br/>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/zeyneepki" target="_blank" rel="noopener noreferrer">
+            github.com/zeyneepki
+          </a>
+        </p>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

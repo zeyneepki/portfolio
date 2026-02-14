@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToggleTranslate | Project</title>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+<div class="container">
+
+  <a class="back" href="../index.html#projects">← Projelere dön</a>
+
+  <div class="section-card">
+
+    <!-- ÜST: Başlık + Açıklama + Etiketler + Buton + Preview -->
+    <div style="display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;">
+
+      <!-- Sol -->
+      <div style="flex: 1; min-width: 280px;">
+        <h1 class="title" style="font-size:28px; margin-bottom:8px;">
+          ToggleTranslate — Hızlı Ekran Çeviri ve OCR Aracı
+        </h1>
+
+        <p class="desc" style="margin-top:0;">
+          ToggleTranslate, Windows ortamında çalışan; kısayol ile seçilen ekran bölgesini OCR ile metne dönüştürüp
+          hedef dile anlık çeviri yapan hafif bir masaüstü uygulamasıdır. Özellikle kopyalanamayan arayüz metinleri,
+          PDF içerikleri ve görsel üzerindeki yazılar için geliştirilmiştir.
+        </p>
+
+        <div class="kv">
+          <span class="badge">Python</span>
+          <span class="badge">Tesseract OCR</span>
+          <span class="badge">Pillow / OpenCV</span>
+          <span class="badge">pywin32</span>
+          <span class="badge">Keyboard/Mouse Hooks</span>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary"
+             href="https://github.com/zeyneepki/toggle-screen-translator"
+             target="_blank">
+            GitHub Repository
+          </a>
+        </div>
+      </div>
+
+      <!-- Sağ: Preview (tek görsel) -->
+      <div style="width:min(360px, 100%);">
+        <div class="mini-card">
+          <h3 style="margin:0 0 10px;">Arayüz Önizleme</h3>
+          <div style="border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,0.04);">
+            <img src="../assets/projects/toggle-1.png"
+                 alt="Toggle preview"
+                 style="width:100%; display:block;"
+                 onerror="this.parentElement.parentElement.style.display='none'">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:13px;">
+            Sistem tepsisi üzerinden toggle + hedef dil seçimi.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Problem / Çözüm + Kartlar -->
+    <div class="grid" style="margin-top:18px;">
+
+      <div class="mini-card col-6">
+        <h3>Problem</h3>
+        <p>
+          Kopyalanamayan ekran metinlerini (PDF, görsel, uygulama arayüzü)
+          hızlı ve pratik şekilde çevirebilmek.
+        </p>
+      </div>
+
+      <div class="mini-card col-6">
+        <h3>Çözüm</h3>
+        <p>
+          Global kısayol ile alan seçimi → ekran görüntüsü alma → OCR → hedef dile çeviri →
+          popup ile anlık sonuç gösterimi.
+        </p>
+      </div>
+
+      <div class="mini-card col-12">
+        <h3>Öne Çıkan Özellikler</h3>
+        <ul style="margin:10px 0 0 18px; color: var(--muted);">
+          <li>Global kısayol ile ekran bölgesi seçimi ve otomatik ekran görüntüsü alma</li>
+          <li>OCR pipeline (ön işleme + metin çıkarımı) ile metne dönüştürme</li>
+          <li>Seçilen hedef dile anlık çeviri ve popup üzerinden sonuç gösterimi</li>
+          <li>Sistem tepsisinden yönetilen toggle (aç/kapa) kontrolü ve hedef dil seçimi</li>
+          <li>Modüler yapı: OCR / çeviri / arayüz parçaları ayrı katmanlarda tasarlandı</li>
+        </ul>
+      </div>
+
+      <div class="mini-card col-12">
+        <h3>Bu Projede Kazandıklarım</h3>
+        <ul style="margin:10px 0 0 18px; color: var(--muted);">
+          <li>OCR pipeline tasarımı: görüntü ön işleme ve metin çıkarımı mantığı</li>
+          <li>Event-driven tetikleme yapısı (kısayol/izleme) ile akış yönetimi</li>
+          <li>Modüler Python mimarisi (capture → OCR → translate → UI)</li>
+          <li>Sistem tepsisi (tray) üzerinden uygulama kontrolü ve kullanıcı etkileşimi</li>
+          <li>Minimal popup arayüz ile hızlı sonuç sunma</li>
+        </ul>
+      </div>
+
+      <div class="mini-card col-12">
+        <h3>Teknik Mimari</h3>
+        <ul style="margin:10px 0 0 18px; color: var(--muted);">
+          <li><b>Screen Capture:</b> Seçilen alanın koordinatlarını alır ve görüntü üretir</li>
+          <li><b>OCR Pipeline:</b> Ön işleme (Pillow/OpenCV) + Tesseract ile metin çıkarımı</li>
+          <li><b>Translation Layer:</b> Hedef dile çeviri işlemini yönetir</li>
+          <li><b>Event Listener / Watcher:</b> Kısayol ve tetikleme mekanizmasını yönetir</li>
+          <li><b>Popup UI:</b> Sonucu hızlı ve minimal şekilde kullanıcıya gösterir</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Ekran Görüntüleri: altta 2 görsel yan yana -->
+    <h2 class="title" style="margin-top:22px;">Ekran Görüntüleri</h2>
+
+    <div class="grid">
+      <div class="mini-card col-6">
+        <h3 style="margin-bottom:10px;">OCR Tespit Alanı</h3>
+        <div style="border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,0.04);">
+          <img src="../assets/projects/toggle-2.png"
+               alt="OCR alanı"
+               style="width:100%; display:block;"
+               onerror="this.parentElement.parentElement.style.display='none'">
+        </div>
+      </div>
+
+      <div class="mini-card col-6">
+        <h3 style="margin-bottom:10px;">Çeviri Popup</h3>
+        <div style="border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,0.04);">
+          <img src="../assets/projects/toggle-3.png"
+               alt="Çeviri popup"
+               style="width:100%; display:block;"
+               onerror="this.parentElement.parentElement.style.display='none'">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
